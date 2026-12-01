@@ -1,0 +1,23 @@
+name = "cadence-api"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[vars]
+DEEPSEEK_MODEL = "deepseek-chat"
+# Comma-separated origins allowed to call the API from a browser (the web build).
+# Native apps don't send an Origin header and are always allowed.
+ALLOWED_ORIGINS = "http://localhost:8081"
+
+# Per-IP rate limit using Cloudflare's Rate Limiting binding (recommended).
+# Remove this block if your plan doesn't support it; an in-memory fallback is used.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[observability]
+enabled = true
+
+# Secrets (set with `wrangler secret put <NAME>`):
+#   DEEPSEEK_API_KEY     – required
+#   REPORT_WEBHOOK_URL   – optional, receives content reports as JSON

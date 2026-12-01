@@ -31,7 +31,14 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+src/config/secrets.ts
+
+# Cloudflare
+server/.wrangler/
+server/.dev.vars
+server/node_modules/
 
 # typescript
 *.tsbuildinfo
